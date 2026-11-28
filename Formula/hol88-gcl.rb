@@ -8,7 +8,8 @@ class Hol88Gcl < Formula
 
   bottle do
     root_url "https://github.com/cammgh/homebrew-math/releases/download/hol88-gcl-2.02.19940316dfsg-9"
-    sha256 cellar: :any, arm64_tahoe: "709104cec7dabb4deb77f0ce4759472c5843c6a0faabea8dc3e4e66753e09418"
+    sha256 cellar: :any, arm64_tahoe: "acd2689c9bdc6d16323ba9ee521c350b25cbe6af9316317bb8828596820c82e1"
+    sha256 cellar: :any, tahoe:       "561cef50d8007135545d96152dda1070925fcd698db16bbac7d2a5fdbca00509"
   end
 
   #conflicts_with "hol88", because: "both install a 'hol88' executable"
