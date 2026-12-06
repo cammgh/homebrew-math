@@ -2,9 +2,9 @@ class Gcl27 < Formula
   desc "GNU Common Lisp"
   homepage "https://www.gnu.org/software/gcl"
   url "git://git.sv.gnu.org/gcl.git",
-      tag:      "Version_2_7_2pre47",
-      revision: "11a378af74a394ebb0818c22859f5d3355833efa"
-  version "2.7.2pre47"
+      tag:      "Version_2_7_2pre48",
+      revision: "188f15d2829d1e9c05e8dbf06e158b802909cd06"
+  version "2.7.2pre48"
   license "GPL-2.0-or-later"
 
   bottle do
