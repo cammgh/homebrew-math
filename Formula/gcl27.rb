@@ -2,15 +2,15 @@ class Gcl27 < Formula
   desc "GNU Common Lisp"
   homepage "https://www.gnu.org/software/gcl"
   url "git://git.sv.gnu.org/gcl.git",
-      tag:      "Version_2_7_2pre45",
-      revision: "830e8434616e4822bb481104cac603005cd1fa35"
-  version "2.7.2pre45"
+      tag:      "Version_2_7_2pre49",
+      revision: "fcc32a4fe61453472f9a54b2b5c646f08da9504e"
+  version "2.7.2pre49"
   license "GPL-2.0-or-later"
 
   bottle do
-    root_url "https://github.com/cammgh/homebrew-math/releases/download/gcl27-2.7.2pre45"
-    sha256 arm64_tahoe: "5f92d1dd8e9f79344a8aa1ab662fda613b8f636488923838e2d63725ecaac3c0"
-    sha256 tahoe:       "f85fcf01de39f8a18bb7874761afaf6b20bd91abdbccc9f00f51d9e69da1dd8a"
+    root_url "https://github.com/cammgh/homebrew-math/releases/download/gcl27-2.7.2pre49"
+    sha256 arm64_tahoe: "2ad229ee2c87d86c48585f686af089c5d744d410861045aeb8f07006b9f05ada"
+    sha256 tahoe:       "64bbf8c66c611418e03bc707a312d8bc4cb3531173259fab1579829e98eaf7fc"
   end
 
   #depends_on "gcc"
