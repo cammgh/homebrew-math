@@ -82,7 +82,7 @@ class AxiomGcl < Formula
     SHELL
   end
   test do
-    output = shell_output("echo ')quit' | #{prefix}/mnt/linux/bin/axiom -noht -noclef")
+    output = shell_output("echo ')quit' | #{prefix}/mnt/linux/bin/axiom -noht -noclef -nogr -nox")
     assert_match "Axiom", output
   end
 end
