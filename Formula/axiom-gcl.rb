@@ -8,7 +8,8 @@ class AxiomGcl < Formula
 
   bottle do
     root_url "https://github.com/cammgh/homebrew-math/releases/download/axiom-gcl-20210105dp1-6"
-    sha256 cellar: :any, tahoe: "acc6618752e3645685b547c102ee6e9c3d85bf99bb76662f7ee75eb7c5be1ba7"
+    sha256 cellar: :any, arm64_tahoe: "af104ea958f8eb80a18c334db93913df1e142014089b3856730a0d34d1e9f75f"
+    sha256 cellar: :any, tahoe:       "3ebb16f72cf3ab1d3b9c1984475fc549721cc859f2d5166e325537746bd883b5"
   end
 
   #conflicts_with  "axiom", because: "both install a 'axiom' executable"
