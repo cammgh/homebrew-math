@@ -8,8 +8,8 @@ class MaximaGcl < Formula
 
   bottle do
     root_url "https://github.com/cammgh/homebrew-math/releases/download/maxima-gcl-5.50.0-1"
-    sha256 arm64_tahoe: "0862f5185c910af65492207abc6a3141edad1a4ba92ec9b4a11c7055ee1c7d75"
-    sha256 tahoe:       "99c064e16da798b91ae5b12c3c7f170f2278bf8331766509df81a33594dd5213"
+    sha256 arm64_tahoe: "aa022037f632a7f54fa735318bcbc29d09b5509c06f9e10865125da290832ead"
+    sha256 tahoe:       "8bdc0c75423d614a74f530284364bde9c3e01c8a82a94e21b47637b3a815bb8e"
   end
 
   conflicts_with "maxima", because: "both install a 'maxima' executable"
