@@ -17,7 +17,7 @@ class Acl2Gcl < Formula
   env :std
 
   depends_on "cammgh/math/gcl27"
-  depends_on "texlive"
+  depends_on "texlive" if ENV["HOMEBREW_NO_INTEL_TEX"].nil?
   depends_on "gawk"  => :build
   depends_on "gnu-tar"  => :build
   depends_on "coreutils"  => :build
