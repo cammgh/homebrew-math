@@ -45,7 +45,7 @@ jobs:
             brew install --cask mactex-no-gui
             echo "/Library/TeX/texbin" >> $GITHUB_PATH
             export PATH="/Library/TeX/texbin:$PATH"
-            brew install --build-from-source --only-dependencies "cammgh/math/$FN"
+            brew install --build-from-source --only-dependencies "cammgh/math/acl2-gcl"
           fi
           brew install --formula --verbose --build-from-source "cammgh/math/acl2-gcl"
           find $(brew --prefix) -name "acl2-core-${{ matrix.arch }}.tar.gz" -exec cp {} . \;
