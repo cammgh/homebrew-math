@@ -95,7 +95,12 @@ jobs:
           HOMEBREW_ACL2_BUILD: "books"
           HOMEBREW_ACL2_ICF: "${{ github.workspace }}/acl2-core-${{ matrix.arch }}.tar.gz"
           HOMEBREW_ACL2_OCF: "acl2-books-${{ matrix.arch }}-1.tar.gz"
+          # On Intel, hide the texlive formula dependency from Homebrew's graph solver
+          HOMEBREW_NO_INTEL_TEX: ${{ matrix.arch == 'x86_64' && 'true' || '' }}
         run: |
+          if [ "${{ matrix.arch }}" = "x86_64" ]; then
+            brew install --build-from-source --only-dependencies "cammgh/math/acl2-gcl"
+          fi
           brew install --formula --verbose --build-from-source "cammgh/math/acl2-gcl"
           find $(brew --prefix) -name "acl2-books-${{ matrix.arch }}-1.tar.gz" -exec cp {} . \;
 
@@ -143,8 +148,13 @@ jobs:
           HOMEBREW_ACL2_BUILD: "books"
           HOMEBREW_ACL2_ICF: "${{github.workspace}}/acl2-books-${{ matrix.arch }}-1.tar.gz"
           HOMEBREW_ACL2_OCF: "acl2-books-${{ matrix.arch }}-2.tar.gz"
+          # On Intel, hide the texlive formula dependency from Homebrew's graph solver
+          HOMEBREW_NO_INTEL_TEX: ${{ matrix.arch == 'x86_64' && 'true' || '' }}
         run: |
-          brew install --formula --verbose --build-from-source "cammgh/math/acl2-gcl"
+           if [ "${{ matrix.arch }}" = "x86_64" ]; then
+            brew install --build-from-source --only-dependencies "cammgh/math/acl2-gcl"
+          fi
+         brew install --formula --verbose --build-from-source "cammgh/math/acl2-gcl"
           find $(brew --prefix) -name "acl2-books-${{ matrix.arch }}-2.tar.gz" -exec cp {} . \;
 
       - name: Upload Verified Books Artifact
@@ -191,7 +201,12 @@ jobs:
           HOMEBREW_ACL2_BUILD: "books"
           HOMEBREW_ACL2_ICF: "${{github.workspace}}/acl2-books-${{ matrix.arch }}-2.tar.gz"
           HOMEBREW_ACL2_OCF: "acl2-books-${{ matrix.arch }}-3.tar.gz"
+          # On Intel, hide the texlive formula dependency from Homebrew's graph solver
+          HOMEBREW_NO_INTEL_TEX: ${{ matrix.arch == 'x86_64' && 'true' || '' }}
         run: |
+          if [ "${{ matrix.arch }}" = "x86_64" ]; then
+            brew install --build-from-source --only-dependencies "cammgh/math/acl2-gcl"
+          fi
           brew install --formula --verbose --build-from-source "cammgh/math/acl2-gcl"
           find $(brew --prefix) -name "acl2-books-${{ matrix.arch }}-3.tar.gz" -exec cp {} . \;
 
@@ -270,7 +285,12 @@ jobs:
         env:
           HOMEBREW_ACL2_BUILD: "install"
           HOMEBREW_ACL2_ICF: "${{ github.workspace }}/acl2-books-${{ matrix.arch }}-3.tar.gz"
+          # On Intel, hide the texlive formula dependency from Homebrew's graph solver
+          HOMEBREW_NO_INTEL_TEX: ${{ matrix.arch == 'x86_64' && 'true' || '' }}
         run: |
+          if [ "${{ matrix.arch }}" = "x86_64" ]; then
+            brew install --build-from-source --only-dependencies "cammgh/math/acl2-gcl"
+          fi
           brew install --formula --verbose --build-bottle "cammgh/math/acl2-gcl"
           brew test "cammgh/math/acl2-gcl"
 
