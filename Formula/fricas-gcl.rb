@@ -2,9 +2,9 @@ class FricasGcl < Formula
   desc "Computer algebra system (GCL compiler backend)"
   homepage "https://sourceforge.io"
 
-  url "https://deb.debian.org/debian/pool/main/f/fricas/fricas_1.3.13.orig.tar.bz2"
-  version "1.3.13-3"
-  sha256 "dd4d5e06db0ba4a43a5bfb64e94f6c8d4b10e68ac65a77556891a6b24af148a2"
+  url "https://deb.debian.org/debian/pool/main/f/fricas/fricas_1.4.0.orig.tar.bz2"
+  version "1.4.0-1"
+  sha256 "e113c721aaba673226d0806076a12ec82c07562c2954479443047d4264172514"
 
   bottle do
     root_url "https://github.com/cammgh/homebrew-math/releases/download/fricas-gcl-1.3.13-3"
@@ -19,8 +19,8 @@ class FricasGcl < Formula
   depends_on "cammgh/math/gcl27"
 
   resource "debian-patches" do
-    url "https://deb.debian.org/debian/pool/main/f/fricas/fricas_1.3.13-3.debian.tar.xz"
-    sha256 "acf13b762544b1fb1deff2ab4ccb2e5e80f7f2c7d4434d6af31f7e067105e29a"
+    url "https://deb.debian.org/debian/pool/main/f/fricas/fricas_1.4.0-1.debian.tar.xz"
+    sha256 "af0068b3bba2a11e78da0d50a055b163c40bdb1fcab90cf98e52833a6e0b3986"
   end
 
   def install
