@@ -87,11 +87,12 @@ class Acl2Gcl < Formula
            (sleep 19800; ! [ -e saved_acl2.ori ] || (cat debian/test.log >>debian/test.log.all; pkill -g \$(ps -p \$j -o pgid=); rm -f debian/test.log; mv saved_acl2.ori saved_acl2)) &
            k=\$!
            wait \$j
-           kill \$k
+           kill \$k 2>/dev/null || true
+           sleep 5
            echo diffout
            [ ! -e books/projects/acl2-in-hol/tests/diffout ] || cat books/projects/acl2-in-hol/tests/diffout
            mkdir -p #{prefix}
-           gtar zcf #{prefix}/$HOMEBREW_ACL2_OCF  --format=posix --atime-preserve .
+           gtar zcf #{prefix}/$HOMEBREW_ACL2_OCF --warning=no-file-changed --warning=no-file-removed --format=posix --atime-preserve . || [ \$? -eq 1 ]
       SHELL
     end
 
