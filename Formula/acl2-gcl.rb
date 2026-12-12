@@ -84,7 +84,7 @@ class Acl2Gcl < Formula
            gtar zxf $HOMEBREW_ACL2_ICF
            gmake -O -f debian/rules debian/test.log &
            j=\$!
-           (sleep 19800; ! [ -e saved_acl2.ori ] || (cat debian/test.log >>debian/test.log.all; pkill -g \$(ps -p \$j -o pgid=); rm -f debian/test.log; mv saved_acl2.ori saved_acl2)) &
+           (sleep 16200; ! [ -e saved_acl2.ori ] || (cat debian/test.log >>debian/test.log.all; pkill -g \$(ps -p \$j -o pgid=); rm -f debian/test.log; mv saved_acl2.ori saved_acl2)) &
            k=\$!
            wait \$j
            kill \$k 2>/dev/null || true
