@@ -7,9 +7,9 @@ class FricasGcl < Formula
   sha256 "e113c721aaba673226d0806076a12ec82c07562c2954479443047d4264172514"
 
   bottle do
-    root_url "https://github.com/cammgh/homebrew-math/releases/download/fricas-gcl-1.3.13-3"
-    sha256 cellar: :any, arm64_tahoe: "e73eb1e9726d9f80280ad6b0c4a3e18525e244a6f724a4862763c83d1a0d503f"
-    sha256 cellar: :any, tahoe:       "4c040678806b575e5acc36c96facb5809b89253981ba7abe68b4f4bbd9ebd193"
+    root_url "https://github.com/cammgh/homebrew-math/releases/download/fricas-gcl-1.4.0-1"
+    sha256 cellar: :any, arm64_tahoe: "1f39165eca22232a397b9f450267b745cd54c727268f552c49681c747b794825"
+    sha256 cellar: :any, tahoe:       "71352a5589677a2849c06178aae8f8574078f48214959ab219823bb46288312b"
   end
 
   conflicts_with "fricas", because: "both install a 'fricas' executable"
