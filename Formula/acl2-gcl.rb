@@ -59,7 +59,8 @@ class Acl2Gcl < Formula
       #system "false"
       system <<~SHELL
            for i in testdir testroot prep installdirs; do
-               ln -s /usr/bin/true bin/dh_$i
+                printf '#!/bin/sh\nexit 0\n' > bin/dh_$i
+                chmod +x bin/dh_$i
            done
            echo "for i in debian/*.install; do awk -v  p=\\${i%.install} '{\\$2=p \\"/\\" \\$2;printf(\\"mkdir -p %s && cp -a %s %s%c\\",\\$2,\\$1,\\$2,10)}' \\$i |bash -x; done" >bin/dh_install
            chmod +x bin/dh_install
