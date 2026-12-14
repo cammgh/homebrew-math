@@ -9,7 +9,8 @@ class Gcl27 < Formula
 
   bottle do
     root_url "https://github.com/cammgh/homebrew-math/releases/download/gcl27-2.7.2pre50"
-    sha256 tahoe: "640ac8a8871dd0d39f2d395c45f2e09171e2ac18086c7d79fd310f06c365a5e7"
+    sha256 arm64_tahoe: "c34e4de11bba304907ad6a2013aeb7347e2fe77164d6f5097b0be63c7bd85cc6"
+    sha256 tahoe:       "927ac35a4465c16bfba2841ba73431eff7a32d86186bf193af9c5407330cfb36"
   end
 
   depends_on "gmp"
