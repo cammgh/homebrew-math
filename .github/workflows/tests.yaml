@@ -223,9 +223,63 @@ jobs:
           upterm-command: /bin/bash --noprofile --norc
 
 
-  build:
+  books3:
     needs: books2
-    if: always() && ((github.ref_name == 'acl2' && needs.books2.result == 'success')||(github.ref_name != 'acl2'))
+    if: github.ref_name == 'acl2'
+    strategy:
+      matrix:
+        include:
+          - os: macos-26
+            arch: arm64
+          - os: macos-26-intel
+            arch: x86_64
+
+    runs-on: ${{ matrix.os }}
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Homebrew Framework
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Download Core State Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: acl2-books-state-${{ matrix.arch }}-2
+
+      - name: Verify Book Regression Subset
+        env:
+          HOMEBREW_ACL2_BUILD: "books"
+          HOMEBREW_ACL2_ICF: "${{github.workspace}}/acl2-books-${{ matrix.arch }}-3.tar.gz"
+          HOMEBREW_ACL2_OCF: "acl2-books-${{ matrix.arch }}-4.tar.gz"
+          # On Intel, hide the texlive formula dependency from Homebrew's graph solver
+          HOMEBREW_NO_INTEL_TEX: ${{ matrix.arch == 'x86_64' && 'true' || '' }}
+        run: |
+          if [ "${{ matrix.arch }}" = "x86_64" ]; then
+            brew install --build-from-source --only-dependencies "cammgh/math/acl2-gcl"
+          fi
+          brew install --formula --verbose --build-from-source "cammgh/math/acl2-gcl"
+          find $(brew --prefix) -name "acl2-books-${{ matrix.arch }}-4.tar.gz" -exec cp {} . \;
+
+      - name: Upload Verified Books Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: acl2-books-state-${{ matrix.arch }}-3
+          path: acl2-books-${{ matrix.arch }}-4.tar.gz
+
+      - name: Open Debug SSH Session on Failure
+        if: failure()
+        uses: owenthereal/action-upterm@v1
+        with:
+          upterm-command: /bin/bash --noprofile --norc
+
+
+  build:
+    needs: books3
+    if: always() && ((github.ref_name == 'acl2' && needs.books3.result == 'success')||(github.ref_name != 'acl2'))
     strategy:
       matrix:
         include:
@@ -284,7 +338,7 @@ jobs:
         if: github.ref_name == 'acl2'
         env:
           HOMEBREW_ACL2_BUILD: "install"
-          HOMEBREW_ACL2_ICF: "${{ github.workspace }}/acl2-books-${{ matrix.arch }}-3.tar.gz"
+          HOMEBREW_ACL2_ICF: "${{ github.workspace }}/acl2-books-${{ matrix.arch }}-4.tar.gz"
           # On Intel, hide the texlive formula dependency from Homebrew's graph solver
           HOMEBREW_NO_INTEL_TEX: ${{ matrix.arch == 'x86_64' && 'true' || '' }}
         run: |
