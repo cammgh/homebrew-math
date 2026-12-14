@@ -12,7 +12,6 @@ class Gcl27 < Formula
     sha256 tahoe: "640ac8a8871dd0d39f2d395c45f2e09171e2ac18086c7d79fd310f06c365a5e7"
   end
 
-  #depends_on "gcc"
   depends_on "gmp"
   depends_on "libx11"
   depends_on "libxext"
