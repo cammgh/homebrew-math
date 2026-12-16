@@ -248,7 +248,7 @@ jobs:
       - name: Download Core State Artifact
         uses: actions/download-artifact@v4
         with:
-          name: acl2-books-state-${{ matrix.arch }}-2
+          name: acl2-books-state-${{ matrix.arch }}-3
 
       - name: Verify Book Regression Subset
         env:
@@ -267,7 +267,7 @@ jobs:
       - name: Upload Verified Books Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: acl2-books-state-${{ matrix.arch }}-3
+          name: acl2-books-state-${{ matrix.arch }}-4
           path: acl2-books-${{ matrix.arch }}-4.tar.gz
 
       - name: Open Debug SSH Session on Failure
@@ -332,7 +332,7 @@ jobs:
         if: github.ref_name == 'acl2'
         uses: actions/download-artifact@v4
         with:
-          name: acl2-books-state-${{ matrix.arch }}-3
+          name: acl2-books-state-${{ matrix.arch }}-4
 
       - name: Reassemble Workspace and Install
         if: github.ref_name == 'acl2'
